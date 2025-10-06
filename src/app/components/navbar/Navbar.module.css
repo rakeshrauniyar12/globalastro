@@ -1,0 +1,194 @@
+.navbarWrapper {
+  width: 100%;
+  border-bottom: 1px solid #eee;
+}
+
+/* Top strip */
+.topSlider {
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 5px 0;
+}
+
+/* Middle row */
+.middle {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  position: relative;
+}
+.logo { width: 20%; }
+.logoImage { width: 100%; object-fit: contain; }
+
+.logo a {
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #111;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cartIcon { position: relative; }
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: red;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Bottom nav row */
+.bottomLinks {
+  width: 88%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding: 20px;
+}
+
+.chatText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #000;
+  border: 1px solid black;
+  color: #fff;
+  border-radius: 5px;
+  padding: 5px 15px;
+  column-gap: 10px;
+  cursor: pointer;
+}
+.chatText > svg { font-size: 20px; }
+.chatText > p { font-size: 16px; font-weight: 600; }
+
+.bottomLinks ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  justify-content: center;
+  padding: 12px 0;
+  margin: 0;
+}
+
+.bottomLinks ul li { position: relative; }
+
+.bottomLinks ul li a,
+.bottomLinks ul li button {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+}
+
+/* Dropdown (hidden by default) */
+.hasDropdown { position: relative; }
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  z-index: 20;
+}
+
+.dropdown a {
+  padding: 6px 10px;
+  text-decoration: none;
+  color: #333;
+}
+.dropdown a:hover { background: #f5f5f5; }
+
+/* Search desktop inline (middle row) */
+.searchBoxDesktop {
+  position: absolute;
+  left: 150px;
+  right: 200px;
+  margin: auto;
+  width: 40%;
+}
+.searchBoxDesktop input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Search mobile */
+.searchBoxMobile { display: none; padding: 10px; }
+.searchBoxMobile input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Hamburger initial */
+.hamburger { display: none; }
+
+/* Desktop hover behavior */
+@media (min-width: 769px) {
+  .bottomLinks ul li:hover > .dropdown {
+    display: flex; /* show submenu on hover */
+  }
+}
+
+/* Mobile layout and click-to-open behavior */
+@media (max-width: 768px) {
+  .middle { width: 100%; }
+  .logo { width: 40%; }
+
+  .bottomLinks {
+    display: none;
+    flex-direction: column;
+    text-align: left;
+    background: #fff;
+    padding: 15px;
+  }
+  .bottomLinks.showMenu { display: block; }
+
+  .bottomLinks ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* mobile: dropdown sits in flow, opens when li has .open */
+  .dropdown {
+    position: static;
+    box-shadow: none;
+    padding-left: 20px;
+  }
+  .open > .dropdown {
+    display: flex;
+  }
+
+  .searchBoxDesktop { display: none; }
+  .searchBoxMobile { display: block; }
+  .hamburger { display: block; }
+}
