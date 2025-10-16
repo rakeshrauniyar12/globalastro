@@ -1,189 +1,378 @@
 "use client";
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./ProductCategory.module.css";
 import { GoChevronDown } from "react-icons/go";
 import { PiSlidersHorizontalLight } from "react-icons/pi";
+import { IoClose } from "react-icons/io5";
 import { API_URL } from "@/app/congif";
-
 import BestProduct from "@/app/components/bestproduct/BestProduct";
-const products = [
-  {
-    id: "bracelet-gold-rudraksha",
-    href: "/products/gold-plated-modern-rudraksha-bracelet",
-    image: "/best/c1.avif",
-    title: "Gold Plated Modern Rudraksha Bracelet",
-    rating: 4.6,
-    reviews: 2279,
-    price: 599.0,
-    mrp: 999.0,
-    badgeText: "Up to 40% off",
-  },
-  {
-    id: "karungali-mala-108",
-    href: "/products/karungali-mala-108-beads",
-    image: "/best/c1.avif",
-    title: "Karungali Mala (108 Beads)",
-    rating: 4.7,
-    reviews: 1314,
-    price: 899.0,
-    mrp: 1299.0,
-    badgeText: "Bestseller",
-  },
-  {
-    id: "spiritual-pendant-om",
-    href: "/products/om-spiritual-pendant",
-    image: "/best/c1.avif",
-    title: "Om Spiritual Pendant",
-    rating: 4.5,
-    reviews: 980,
-    price: 349.0,
-    mrp: 599.0,
-    badgeText: "Limited stock",
-  },
-  {
-    id: "rudraksha-5mukhi-bracelet",
-    href: "/products/5-mukhi-rudraksha-bracelet",
-    image: "/best/c1.avif",
-    title: "5 Mukhi Rudraksha Bracelet",
-    rating: 4.4,
-    reviews: 1620,
-    price: 279.0,
-    mrp: 499.0,
-    badgeText: "Hot deal",
-  },
-  {
-    id: "rose-quartz-stone",
-    href: "/products/rose-quartz-healing-stone",
-    image: "/best/c1.avif",
-    title: "Rose Quartz Healing Stone",
-    rating: 4.3,
-    reviews: 734,
-    price: 199.0,
-    mrp: 349.0,
-    badgeText: "New arrival",
-  },
-  {
-    id: "amethyst-crystal-cluster",
-    href: "/products/amethyst-crystal-cluster",
-    image: "/best/c1.avif",
-    title: "Amethyst Crystal Cluster",
-    rating: 4.6,
-    reviews: 845,
-    price: 749.0,
-    mrp: 1199.0,
-    badgeText: "Up to 35% off",
-  },
-  {
-    id: "citrine-gemstone-bracelet",
-    href: "/products/citrine-gemstone-bracelet",
-    image: "/best/c1.avif",
-    title: "Citrine Gemstone Bracelet",
-    rating: 4.2,
-    reviews: 412,
-    price: 459.0,
-    mrp: 799.0,
-    badgeText: "Festival offer",
-  },
-  {
-    id: "lord-ganesha-idol",
-    href: "/products/lord-ganesha-idol",
-    image: "/best/c1.avif",
-    title: "Lord Ganesha Idol",
-    rating: 4.8,
-    reviews: 1555,
-    price: 899.0,
-    mrp: 1499.0,
-    badgeText: "Top rated",
-  },
-  {
-    id: "sandalwood-incense-pack",
-    href: "/products/sandalwood-incense-pack",
-    image: "/best/c1.avif",
-    title: "Sandalwood Incense Pack (72 Sticks)",
-    rating: 4.1,
-    reviews: 690,
-    price: 149.0,
-    mrp: 249.0,
-    badgeText: "Value pack",
-  },
-  {
-    id: "navratna-ring-adjustable",
-    href: "/products/navratna-ring-adjustable",
-    image: "/best/c1.avif",
-    title: "Navratna Adjustable Ring",
-    rating: 4.5,
-    reviews: 1032,
-    price: 649.0,
-    mrp: 1099.0,
-    badgeText: "Up to 40% off",
-  },
-];
-const purpose = [
-  { label: "Health", count: 7 },
-  { label: "Wealth", count: 2 },
-  { label: "Peace", count: 6 },
-  { label: "Love", count: 1 },
-  { label: "Protection", count: 5 },
-  { label: "Balance", count: 5 },
-];
-const mukhi = [
-  { value: 1, name: "Ek", count: 1 },
-  { value: 2, name: "Do", count: 1 },
-  { value: 3, name: "Teen", count: 1 },
-  { value: 4, name: "Chaar", count: 1 },
-  { value: 5, name: "Paanch", count: 2 },
-  { value: 6, name: "Chhey", count: 1 },
-  { value: 7, name: "Saat", count: 1 },
-  { value: 8, name: "Aath", count: 1 },
-  { value: 9, name: "Nau", count: 1 },
-  { value: 10, name: "Das", count: 1 },
-  { value: 11, name: "Gyarah", count: 1 },
-  { value: "Special", name: "Special", count: 1 },
-];
 
-const ProductCategory = ({products}) => {
-  const [openPurpose, setOpenPurpose] = useState("");
-  // const [products, setProducts] = useState([]);
+const ProductCategory = ({ category }) => {
+  const [openFilter, setOpenFilter] = useState("");
+  const [mobileOpenFilter, setMobileOpenFilter] = useState(""); // NEW
+  const [products, setProducts] = useState([]);
+  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [selectedFilters, setSelectedFilters] = useState({
+    purpose: [],
+    bead: [],
+    plating: [],
+    mukhi: [],
+  });
 
-  
-  // const getProductByCategory = async () => {
-  //   try {
-  //     const res = await fetch(
-  //       `${API_URL}/product.php/?path=get-product-by-category&category=${category}`,
-  //       {
-  //         method: "GET",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //       }
-  //     );
-  //     const data = await res.json();
+  // Viewport and desktop panel visibility
+  const [isMobile, setIsMobile] = useState(false);
+  const [showFilterPanel, setShowFilterPanel] = useState(true);
 
-  //     setProducts(data?.data);
-  //     console.log("Res", data);
-  //   } catch (error) {
-  //     console.log("Error", error);
-  //   }
-  // };
-  // useEffect(() => {
-  //   getProductByCategory();
-  // }, []);
-  const toggleOption = (option) => {
-    setOpenPurpose((prev) => (prev === option ? "" : option)); // toggle
+  // Mobile overlay state
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [tempFilters, setTempFilters] = useState(null);
+
+  // Detect viewport
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const getFilterOptions = () => {
+    const options = { purpose: {}, bead: {}, plating: {}, mukhi: {} };
+
+    products.forEach((product) => {
+      if (product.purpose && Array.isArray(product.purpose)) {
+        product.purpose.forEach((p) => {
+          options.purpose[p] = (options.purpose[p] || 0) + 1;
+        });
+      }
+      if (product.bead && Array.isArray(product.bead)) {
+        product.bead.forEach((b) => {
+          options.bead[b] = (options.bead[b] || 0) + 1;
+        });
+      }
+      if (product.plating && Array.isArray(product.plating)) {
+        product.plating.forEach((p) => {
+          options.plating[p] = (options.plating[p] || 0) + 1;
+        });
+      }
+      if (product.mukhi && Array.isArray(product.mukhi)) {
+        product.mukhi.forEach((m) => {
+          options.mukhi[m] = (options.mukhi[m] || 0) + 1;
+        });
+      }
+    });
+
+    return options;
   };
+
+  const filterOptions = getFilterOptions();
+
+  const getProductByCategory = async () => {
+    try {
+      const res = await fetch(
+        `${API_URL}/product.php/?path=get-product-by-category&category=${changeFormat(category)}`,
+        {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      const data = await res.json();
+      setProducts(data?.data || []);
+      setFilteredProducts(data?.data || []);
+    } catch (error) {
+      console.log("Error", error);
+    }
+  };
+
+  useEffect(() => {
+    applyFilters();
+  }, [selectedFilters, products]);
+
+  useEffect(() => {
+    getProductByCategory();
+  }, [category]);
+
+  const toggleFilter = (filter) => {
+    setOpenFilter((prev) => (prev === filter ? "" : filter));
+  };
+
+  const toggleMobileFilterSection = (filter) => {
+    // NEW
+    setMobileOpenFilter((prev) => (prev === filter ? "" : filter));
+  };
+
+  const handleFilterChange = (filterType, value) => {
+    setSelectedFilters((prev) => {
+      const current = [...prev[filterType]];
+      const i = current.indexOf(value);
+      if (i > -1) current.splice(i, 1);
+      else current.push(value);
+      return { ...prev, [filterType]: current };
+    });
+  };
+  const changeFormat = (category) => {
+    const cate = category.split("-");
+    console.log("cate inside", cate);
+    return cate[0] + " " + cate[1];
+  };
+  const applyFilters = () => {
+    let filtered = [...products];
+
+    if (selectedFilters.purpose.length > 0) {
+      filtered = filtered.filter((product) =>
+        product?.purpose?.some((p) => selectedFilters.purpose.includes(p))
+      );
+    }
+    if (selectedFilters.bead.length > 0) {
+      filtered = filtered.filter((product) =>
+        product?.bead?.some((b) => selectedFilters.bead.includes(b))
+      );
+    }
+    if (selectedFilters.plating.length > 0) {
+      filtered = filtered.filter((product) =>
+        product?.plating?.some((p) => selectedFilters.plating.includes(p))
+      );
+    }
+    if (selectedFilters.mukhi.length > 0) {
+      filtered = filtered.filter((product) =>
+        product?.mukhi?.some((m) => selectedFilters.mukhi.includes(m))
+      );
+    }
+
+    setFilteredProducts(filtered);
+  };
+
+  const clearAllFilters = () => {
+    const cleared = { purpose: [], bead: [], plating: [], mukhi: [] };
+    setSelectedFilters(cleared);
+    if (mobileFiltersOpen) setTempFilters(cleared);
+  };
+
+  const isFilterSelected = (filterType, value) =>
+    selectedFilters[filterType].includes(value);
+
+  const getActiveFiltersCount = () =>
+    Object.values(selectedFilters).reduce((t, arr) => t + arr.length, 0);
+
+  // Mobile overlay functions
+  const openMobileFilters = () => {
+    setTempFilters({ ...selectedFilters });
+    setMobileOpenFilter(""); // start with all sections collapsed
+    setMobileFiltersOpen(true);
+  };
+
+  const closeMobileFilters = () => {
+    setMobileFiltersOpen(false);
+    setTempFilters(null);
+    setMobileOpenFilter("");
+  };
+
+  const applyMobileFilters = () => {
+    setSelectedFilters(tempFilters);
+    setMobileFiltersOpen(false);
+  };
+
+  const handleMobileFilterChange = (filterType, value) => {
+    setTempFilters((prev) => {
+      const current = [...prev[filterType]];
+      const i = current.indexOf(value);
+      if (i > -1) current.splice(i, 1);
+      else current.push(value);
+      return { ...prev, [filterType]: current };
+    });
+  };
+
+  const isMobileFilterSelected = (filterType, value) =>
+    tempFilters?.[filterType]?.includes(value) || false;
+
+  // Global filter toggle from sorting bar
+  const handleGlobalFilterToggle = () => {
+    if (isMobile) {
+      mobileFiltersOpen ? closeMobileFilters() : openMobileFilters();
+    } else {
+      setShowFilterPanel((prev) => !prev);
+    }
+  };
+
+  // Render one filter block; dropdown behavior on both desktop and mobile popup
+  const renderFilterOptions = (filterType, options, isMobileMode = false) => {
+    if (!options || Object.keys(options).length === 0) return null;
+
+    const isSelected = isMobileMode ? isMobileFilterSelected : isFilterSelected;
+    const handleChange = isMobileMode
+      ? handleMobileFilterChange
+      : handleFilterChange;
+    const currentFilters = isMobileMode
+      ? tempFilters ?? selectedFilters
+      : selectedFilters;
+    const isOpen = isMobileMode
+      ? mobileOpenFilter === filterType
+      : openFilter === filterType;
+
+    const onHeaderClick = isMobileMode
+      ? () => toggleMobileFilterSection(filterType)
+      : () => toggleFilter(filterType);
+
+    return (
+      <div className={styles.filterSecDiv}>
+        <div className={styles.filterPanelDiv} onClick={onHeaderClick}>
+          <p className={styles.filterPTag}>
+            {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
+            {currentFilters && currentFilters[filterType].length > 0 && (
+              <span className={styles.filterCount}>
+                ({currentFilters[filterType].length})
+              </span>
+            )}
+          </p>
+          <GoChevronDown
+            className={`${styles.chevron} ${isOpen ? styles.rotateUp : ""}`}
+          />
+        </div>
+
+        {isOpen && (
+          <div className={styles.filterOptions}>
+            {Object.entries(options)
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([value, count]) => (
+                <div key={value} className={styles.filterOption}>
+                  <label className={styles.filterLabel}>
+                    <input
+                      className={styles.checkboxType}
+                      type="checkbox"
+                      checked={isSelected(filterType, value)}
+                      onChange={() => handleChange(filterType, value)}
+                    />
+                    <span className={styles.filterText}>{value}</span>
+                  </label>
+                  <span className={styles.filterCount}>({count})</span>
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderFilterSection = (isMobileMode = false) => (
+    <>
+      {Object.keys(filterOptions.purpose).length > 0 &&
+        renderFilterOptions("purpose", filterOptions.purpose, isMobileMode)}
+      {Object.keys(filterOptions.bead).length > 0 &&
+        renderFilterOptions("bead", filterOptions.bead, isMobileMode)}
+      {Object.keys(filterOptions.plating).length > 0 &&
+        renderFilterOptions("plating", filterOptions.plating, isMobileMode)}
+      {Object.keys(filterOptions.mukhi).length > 0 &&
+        renderFilterOptions("mukhi", filterOptions.mukhi, isMobileMode)}
+
+      <div className={styles.filterSecDiv}>
+        <div
+          className={styles.filterPanelDiv}
+          onClick={
+            isMobileMode
+              ? () => toggleMobileFilterSection("price")
+              : () => toggleFilter("price")
+          }
+        >
+          <p className={styles.filterPTag}>Price</p>
+          <GoChevronDown
+            className={`${styles.chevron} ${
+              (
+                isMobileMode
+                  ? mobileOpenFilter === "price"
+                  : openFilter === "price"
+              )
+                ? styles.rotateUp
+                : ""
+            }`}
+          />
+        </div>
+        {(isMobileMode
+          ? mobileOpenFilter === "price"
+          : openFilter === "price") && (
+          <>
+            <div className={styles.dropdownContent}>
+              <div className={styles.dropdownContentInput}>
+                <input placeholder="₹ 0" />
+                <input placeholder="₹ 4999" />
+              </div>
+            </div>
+            <input type="range" className={styles.priceRange} />
+          </>
+        )}
+      </div>
+    </>
+  );
+
+  const renderSelectedChips = (filtersObj, onRemove) => (
+    <div className={styles.activeFilterTags}>
+      {Object.entries(filtersObj).map(([filterType, values]) =>
+        values.map((value) => (
+          <span
+            key={`${filterType}-${value}`}
+            className={styles.activeFilterTag}
+          >
+            {filterType}: {value}
+            <button
+              onClick={() => onRemove(filterType, value)}
+              className={styles.removeFilterBtn}
+              aria-label={`Remove ${filterType} ${value}`}
+            >
+              ×
+            </button>
+          </span>
+        ))
+      )}
+    </div>
+  );
 
   return (
     <div className={styles.mainContainer}>
       <div className={styles.mainHeading}>
-        <h1>Nepali/Indian Rudraksha</h1>
+        <h1>{changeFormat(category)}</h1>
+        <p className={styles.productCount}>
+          {filteredProducts.length} product
+          {filteredProducts.length !== 1 ? "s" : ""} found
+        </p>
       </div>
+
+      {/* Desktop active filters (hidden on mobile) */}
+      {getActiveFiltersCount() > 0 && (
+        <div className={styles.activeFilters}>
+          <div className={styles.activeFiltersHeader}>
+            <span>Active Filters:</span>
+            <button className={styles.clearAllBtn} onClick={clearAllFilters}>
+              Clear All
+            </button>
+          </div>
+          {renderSelectedChips(selectedFilters, handleFilterChange)}
+        </div>
+      )}
+
+      {/* Sorting and Filter Toggle Bar */}
       <div className={styles.filterAndSort}>
         <div className={styles.filterSortText}>
-          <div className={styles.sortText}>
-            <strong>Filter</strong>
+          <div
+            className={`${styles.sortText} ${styles.filterTrigger}`}
+            role="button"
+            aria-pressed={isMobile ? mobileFiltersOpen : showFilterPanel}
+            onClick={handleGlobalFilterToggle}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ")
+                handleGlobalFilterToggle();
+            }}
+          >
             <PiSlidersHorizontalLight size={28} />
+            <strong>Filter</strong>
+            {getActiveFiltersCount() > 0 && (
+              <span className={styles.activeFilterIndicator}>
+                {getActiveFiltersCount()}
+              </span>
+            )}
           </div>
+
           <div className={styles.borderBwt}></div>
+
           <div className={styles.sortText}>
             <strong>Sort By</strong>
             <p>Best Selling</p>
@@ -192,101 +381,85 @@ const ProductCategory = ({products}) => {
         </div>
       </div>
 
-      <div className={styles.filterOptionAndProduct}>
-        <div className={styles.filterPanel}>
-          <div className={styles.filterSecDiv}>
-            <div className={styles.filterPanelDiv}>
-              <p className={styles.filterPTag}>Purpose</p>
-              <GoChevronDown
-                className={`${styles.chevron} ${
-                  openPurpose === "purpose" ? styles.rotateUp : ""
-                }`}
-                onClick={() => toggleOption("purpose")}
-              />
-            </div>
-            {openPurpose === "purpose" &&
-              purpose.map((pur, idx) => (
-                <div key={idx} className={styles.dropdownContent}>
-                  <label>
-                    <input className={styles.checkboxType} type="checkbox" />
-                    <span>{pur.label}</span> {/* using data from purpose */}
-                  </label>
-                  <p>({pur.count})</p> {/* if you have counts */}
-                </div>
-              ))}
-          </div>
+      <div
+        className={`${styles.filterOptionAndProduct} ${
+          !showFilterPanel ? styles.noFilterPanel : ""
+        }`}
+      >
+        <div className={styles.filterPanel}>{renderFilterSection(false)}</div>
 
-          <div className={styles.filterSecDiv}>
-            <div className={styles.filterPanelDiv}>
-              <p className={styles.filterPTag}>Price</p>
-              <GoChevronDown
-                className={`${styles.chevron} ${
-                  openPurpose === "price" ? styles.rotateUp : ""
-                }`}
-                onClick={() => toggleOption("price")}
-              />
-            </div>
-            {openPurpose === "price" && (
-              <>
-                <div className={styles.dropdownContent}>
-                  <div className={styles.dropdownContentInput}>
-                    <input placeholder="₹ 0" />
-                    <input placeholder="₹ 4999" />
-                  </div>
-                </div>
-                <input type="range" />
-              </>
-            )}
-          </div>
-          <div className={styles.filterSecDiv}>
-            <div className={styles.filterPanelDiv}>
-              <p className={styles.filterPTag}>Bead</p>
-              <GoChevronDown
-                className={`${styles.chevron} ${
-                  openPurpose === "bead" ? styles.rotateUp : ""
-                }`}
-                onClick={() => toggleOption("bead")}
-              />
-            </div>
-            {openPurpose === "bead" && (
-              <div className={styles.dropdownContent}>
-                <label>
-                  <input className={styles.checkboxType} type="checkbox" />
-                  <span>Rudraksha</span> {/* using data from purpose */}
-                </label>
-                <p>(12)</p> {/* if you have counts */}
-              </div>
-            )}
-          </div>
-          <div className={styles.filterSecDiv}>
-            <div className={styles.filterPanelDiv}>
-              <p className={styles.filterPTag}>Mukhi</p>
-              <GoChevronDown
-                className={`${styles.chevron} ${
-                  openPurpose === "mukhi" ? styles.rotateUp : ""
-                }`}
-                onClick={() => toggleOption("mukhi")}
-              />
-            </div>
-            {openPurpose === "mukhi" &&
-              mukhi.map((pur, idx) => (
-                <div key={idx} className={styles.dropdownContent}>
-                  <label>
-                    <input className={styles.checkboxType} type="checkbox" />
-                    <span>{pur.value + " - " + pur.name}</span>{" "}
-                    {/* using data from purpose */}
-                  </label>
-                  <p>({pur.count})</p> {/* if you have counts */}
-                </div>
-              ))}
-          </div>
-        </div>
         <div className={styles.productCard}>
-          {products.map((product, index) => (
-            <BestProduct key={index} product={product} />
-          ))}
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((product, index) => (
+              <BestProduct key={product.id || index} product={product} />
+            ))
+          ) : (
+            <div className={styles.noProducts}>
+              <p>No products found matching your filters.</p>
+              {getActiveFiltersCount() > 0 && (
+                <button
+                  className={styles.clearFiltersBtn}
+                  onClick={clearAllFilters}
+                >
+                  Clear filters to see all products
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Mobile Filter Overlay (conditionally rendered) */}
+      {mobileFiltersOpen && (
+        <div
+          className={`${styles.filterOverlay} ${styles.active}`}
+          onClick={closeMobileFilters}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className={`${styles.filterSidebar} ${styles.active}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={styles.filterSidebarHeader}>
+              <h2 className={styles.filterSidebarTitle}>Filters</h2>
+              <button
+                className={styles.closeFilterBtn}
+                onClick={closeMobileFilters}
+                aria-label="Close filters"
+              >
+                <IoClose />
+              </button>
+            </div>
+
+            {/* Selected chips at top of popup, with Clear All */}
+            {tempFilters && (
+              <div className={styles.activeFiltersMobile}>
+                <div className={styles.activeFiltersHeader}>
+                  <span>Selected:</span>
+                  <button
+                    className={styles.clearAllBtn}
+                    onClick={clearAllFilters}
+                  >
+                    Clear All
+                  </button>
+                </div>
+                {renderSelectedChips(tempFilters, handleMobileFilterChange)}
+              </div>
+            )}
+
+            {/* Dropdown sections on mobile (collapsed by default) */}
+            {tempFilters && renderFilterSection(true)}
+
+            <button
+              className={styles.applyFiltersBtn}
+              onClick={applyMobileFilters}
+            >
+              Apply Filters
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

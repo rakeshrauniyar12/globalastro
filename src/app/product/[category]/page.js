@@ -1,47 +1,29 @@
-"use client";
-
 import ProductCategory from "@/app/components/productcategory/ProductCategory";
 import { API_URL } from "@/app/congif";
-import { useEffect, useState, use } from "react";
+import ProductCategoryClient from "./ProductCategoryClient";
 
-export default function Page({ params }) {
-  const [product, setProduct] = useState(null);
-  const [error, setError] = useState(false);
-
-  const { category } = use(params);
-
-  useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        const res = await fetch(
-         `${API_URL}/product.php?path=get-product-by-category&category=${category}`
-        );
-        const json = await res.json();
-
-        if (json.ok) {
-          setProduct(json.data);
-        } else {
-          setError(true);
-        }
-      } catch (err) {
-        console.error("Fetch error:", err);
-        setError(true);
-      }
-    };
-
-    fetchProduct();
-  }, [category]);
-  
-  if (error) {
-    return <div>Product not found</div>;
+export async function generateStaticParams() {
+  try {
+    const response = await fetch(`${API_URL}/category.php?path=get-category-all-slug`);
+    const posts = await response.json();
+    
+    
+    if (!posts?.data) {
+      return [{ category: "all-products" }];
+    }
+    
+    return posts.data.map((post) => ({
+      category: post.slug
+    }));
+  } catch (error) {
+    console.error("Error fetching categories:", error);
+    return [{ category: "all-products" }];
   }
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  if (!product) {
-    return <div>Loading...</div>;
-  }
-
-  return <ProductCategory products={product} />;
 }
 
+export default async function Page({ params }) {
+ 
+  const { category } = await params;
+   console.log("Inside page",category)
+  return <ProductCategoryClient category={category} />;
+}

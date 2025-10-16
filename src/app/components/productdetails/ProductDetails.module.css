@@ -720,3 +720,12 @@
     padding: 0px;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+.productTitle{
+  color: #000;
+}
+.currentPrice{
+  color: gray;
+}
+}

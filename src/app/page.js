@@ -1,11 +1,12 @@
-"use client"
+"use client";
 import Link from "next/link";
 import BestProduct from "./components/bestproduct/BestProduct";
 import Carousel from "./components/carousel/Carousel";
 import styles from "./page.module.css";
 import Testimonial from "./components/testimonials/Testimonial";
-import { API_URL } from "./congif";
+import { API_URL, API_Image } from "./congif";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 // app/data/products.js
 const products = [
   {
@@ -165,15 +166,38 @@ const coll4 = [
 ];
 
 const coll5 = [
-  { id: 1, img1: "/madetoday/ch1.webp", title: "Everyday Wearables", btn: "SHOP BRACELETS" },
-  { id: 2, img1: "/madetoday/ch2.webp", title: "Elegance Rudraksha Range", btn: "SHOP WOMEN" },
-  { id: 3, img1: "/madetoday/ch3.webp", title: "Premium Designs", btn: "SHOP PREMIUM" },
-  { id: 4, img1: "/madetoday/ch4.webp", title: "Wear With Pride", btn: "SHOP MALAS" },
+  {
+    id: 1,
+    img1: "/madetoday/ch1.webp",
+    title: "Everyday Wearables",
+    btn: "SHOP BRACELETS",
+    href: "/product/bracelets",
+  },
+  {
+    id: 2,
+    img1: "/madetoday/ch2.webp",
+    title: "Elegance Rudraksha Range",
+    btn: "SHOP WOMEN",
+    href: "/product/women",
+  },
+  {
+    id: 3,
+    img1: "/madetoday/ch3.webp",
+    title: "Premium Designs",
+    btn: "SHOP PREMIUM",
+    href: "/product/premium",
+  },
+  {
+    id: 4,
+    img1: "/madetoday/ch4.webp",
+    title: "Wear With Pride",
+    btn: "SHOP MALAS",
+    href: "/product/malas",
+  },
 ];
 export default function Home() {
-const [products, setProducts] = useState([]);
-
-
+  const [products, setProducts] = useState([]);
+  const [category, setCategory] = useState([]);
 
   const getProduct = async () => {
     try {
@@ -186,26 +210,57 @@ const [products, setProducts] = useState([]);
       const data = await res.json();
 
       setProducts(data?.data);
-      console.log("Res", data);
+    } catch (error) {
+      console.log("Error", error);
+    }
+  };
+  const getCategory = async () => {
+    try {
+      const res = await fetch(`${API_URL}/category.php?path=get-category`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await res.json();
+      console.log("Data",data);
+
+      setCategory(data?.data);
     } catch (error) {
       console.log("Error", error);
     }
   };
   useEffect(() => {
     getProduct();
+    getCategory();
   }, []);
+  const router = useRouter();
+  const handleCategory = (category) => {
+    router.push(`/product/${category}`);
+  };
+  // const changeFormat = (category) => {
+  //   const cate = category.split(" ");
+  //   console.log("cate inside", cate);
+  //   return cate[0] + "-" + cate[1];
+  // };
   return (
     <div className={styles.page}>
       <Carousel />
       <div className={styles.commonSec}>
         <h1 className={styles.collectionH1}>Shop Our Collection</h1>
         <div className={styles.collectionGrid}>
-          {collection.map((pro) => (
-            <div key={pro.id}>
+          {category?.map((pro) => (
+            <div
+              key={pro.id}
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                handleCategory(pro?.slug);
+              }}
+            >
               <div className={styles.collectionImg}>
-                <img src={pro.img} />
+                <img src={`${API_Image}/${pro.image}`} />
               </div>
-              <p className={styles.collecP}>{pro.title}</p>
+              <p className={styles.collecP}>{pro.category}</p>
             </div>
           ))}
         </div>
@@ -220,7 +275,7 @@ const [products, setProducts] = useState([]);
         </div>
       </div>
 
-      <div className={styles.commonSec}>
+      {/* <div className={styles.commonSec}>
         <h1 className={styles.sec3H1}>Shop By Bead/Stone</h1>
         <div className={styles.stoneDIvGrid}>
           {collection1.map((pro) => (
@@ -228,15 +283,15 @@ const [products, setProducts] = useState([]);
               <div className={styles.stoneImg}>
                 <img src={pro.img} />
               </div>
-              {/* <p className={styles.collecP}>{pro.title}</p> */}
+               <p className={styles.collecP}>{pro.title}</p> 
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       <div className={styles.sec4Div}>
         <div className={styles.sec4DivContent}>
-          <h1>Rooted In Tradition, Made For Today</h1>
+          <h1 className={styles.h1Text}>Rooted In Tradition, Made For Today</h1>
           <div className={styles.gridSec4div}>
             <div className={styles.gridSec4div1}>
               {coll2.map((col) => (
@@ -252,7 +307,7 @@ const [products, setProducts] = useState([]);
             </div>
             <div className={styles.gridSec4div2}>
               {coll3.map((img) => (
-                <div key={img.id}  className={styles.gridSec4divimg2}>
+                <div key={img.id} className={styles.gridSec4divimg2}>
                   <img src={img.img} />
                 </div>
               ))}
@@ -272,7 +327,7 @@ const [products, setProducts] = useState([]);
 
       <div className={styles.sec5Div}>
         <div className={styles.sec5DivH1}>
-          <h1>Lab Tested Rudraksha</h1>
+          <h1 className={styles.h1Text}>Lab Tested Rudraksha</h1>
           <p className={styles.sec5DivP1}>
             We follow our propreitory system of BTR (Batch Test Reports) to
             ensure you always get original and genuine Rudraksha.
@@ -287,7 +342,7 @@ const [products, setProducts] = useState([]);
       <div className={styles.commonSec}>
         <div className={styles.sec6Div}>
           <h1>Explore Energy Stones</h1>
-          <Link href="/product/Rudraksha">View all</Link>
+          <Link href="/product/Explore Energy Stones">View all</Link>
         </div>
         <div className={styles.bestGridCard}>
           {products.map((product, index) => (
@@ -298,8 +353,8 @@ const [products, setProducts] = useState([]);
 
       <div className={styles.sec7Div}>
         <div className={styles.sec6DivHeading}>
-          <h1>Siddh Products Delivered To Your Home</h1>
-          <p>
+          <h1 className={styles.h1Text}>Siddh Products Delivered To Your Home</h1>
+          <p className={styles.h1Text}>
             Each Siddh order comes with a Siddhi Prakriya Report (SPR) with a QR
             code to watch a short video of the Siddhi ceremony of your product.
           </p>
@@ -317,7 +372,7 @@ const [products, setProducts] = useState([]);
       <div className={styles.sec8Div}>
         <div className={styles.sec6Div}>
           <h1>Single Rudraksha Beads</h1>
-          <Link href="">View all</Link>
+          <Link href="/product/Single Rudraksha Beads">View all</Link>
         </div>
         <div className={styles.div8Grid}>
           <div>
@@ -336,7 +391,7 @@ const [products, setProducts] = useState([]);
           </div>
         </div>
       </div>
-
+      {/* 
       <div className={styles.sec9Div}>
         <h1>Shop By Purpose</h1>
         <div className={styles.stoneDIvGrid}>
@@ -345,11 +400,11 @@ const [products, setProducts] = useState([]);
               <div className={styles.stoneImg}>
                 <img src={pro.img} />
               </div>
-              {/* <p className={styles.collecP}>{pro.title}</p> */}
+         <p className={styles.collecP}>{pro.title}</p> 
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       <div className={styles.commonSec}>
         <h1>Spiritual Jewellery</h1>
@@ -379,7 +434,7 @@ const [products, setProducts] = useState([]);
       <div className={styles.commonSec}>
         <div className={styles.sec6Div}>
           <h1>Save More With Combos</h1>
-          <Link href="">View all</Link>
+          <Link href="/product/Save More With Combos">View all</Link>
         </div>
         <div className={styles.collectionGrid1}>
           {products.map((product, index) => (
@@ -398,7 +453,14 @@ const [products, setProducts] = useState([]);
 
                 <div className={styles.sec11DivGridText}>
                   <h1>{pro.title}</h1>
-                  <button>{pro.btn}</button>
+                  <button
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      router.push(pro?.href);
+                    }}
+                  >
+                    {pro.btn}
+                  </button>
                 </div>
               </div>
             </div>
@@ -406,12 +468,11 @@ const [products, setProducts] = useState([]);
         </div>
       </div>
 
-     <div className={styles.sec12Div}>
-       <h1>Over 600,000 Happy Customers ♥️ 🙏</h1>
-       <p>with thousands of 5-star reviews</p>
-       <Testimonial/>
-     </div>
-
+      <div className={styles.sec12Div}>
+        <h1>Over 600,000 Happy Customers ♥️ 🙏</h1>
+        <p>with thousands of 5-star reviews</p>
+        <Testimonial />
+      </div>
     </div>
   );
 }

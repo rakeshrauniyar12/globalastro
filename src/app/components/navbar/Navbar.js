@@ -13,23 +13,32 @@ import {
 import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
 import { FaRocketchat } from "react-icons/fa";
 import Cart from "../Cart/Cart";
+import { useUser } from "../context/UserContext";
+import LoginModal from "../auth/login/Login";
+import OtpModal from "../auth/otp/Otp";
+import { useRouter } from "next/navigation";
 
 const Navbar = () => {
+  const { user } = useUser();
+  const router = useRouter();
   const [showSearch, setShowSearch] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [showCart, setShowCart] = useState(false);
 
+  const [showLogin, setShowLogin] = useState(false);
+  const [showOtp, setShowOtp] = useState(false);
+  const [otpEmail, setOtpEmail] = useState("");
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
   };
-
+  
   return (
     <div className={styles.navbarWrapper}>
       {/* Top slider */}
-      <div className={styles.topSlider}>
+      {/* <div className={styles.topSlider}>
         <p>₹20 NAMASTE Discount & Prepaid Offer</p>
-      </div>
+      </div> */}
 
       {/* Middle row (logo + icons) */}
       <div className={styles.middle}>
@@ -48,11 +57,25 @@ const Navbar = () => {
 
         <div className={styles.icons}>
           <FiSearch size={30} onClick={() => setShowSearch(!showSearch)} />
-          <FiUser size={30} />
-          <FiZap size={30} />
+          {user ? (
+            <FiUser
+              size={30}
+              onClick={() => {
+                router.push("/myprofile");
+              }}
+            />
+          ) : (
+            <button
+              className={styles.loginBtnNav}
+              onClick={() => setShowLogin(true)}
+            >
+              Login
+            </button>
+          )}
+          {/* <FiZap size={30} /> */}
           <div className={styles.cartIcon}>
             <FiShoppingBag size={30} onClick={() => setShowCart(!showCart)} />
-            <span className={styles.badge}>2</span>
+            {/* <span className={styles.badge}>2</span> */}
           </div>
           <div
             className={styles.hamburger}
@@ -82,12 +105,18 @@ const Navbar = () => {
               aria-haspopup="true"
             >
               Rudraksha{" "}
-              {openDropdown === "rudraksha" ? <FaChevronUp /> : <FaChevronDown />}
+              {openDropdown === "rudraksha" ? (
+                <FaChevronUp />
+              ) : (
+                <FaChevronDown />
+              )}
             </button>
             <div className={styles.dropdown} role="menu" aria-label="Rudraksha">
-              <Link href="#">1 Mukhi</Link>
-              <Link href="#">2 Mukhi</Link>
-              <Link href="#">5 Mukhi</Link>
+              <Link href="/product/rudraksha-bracelets">
+                Rudraksha Bracelets
+              </Link>
+              <Link href="/product/rudraksha-malas">Rudraksha Malas</Link>
+              <Link href="/product/nepali-rudraksha">Nepali Rudraksha</Link>
             </div>
           </li>
 
@@ -103,18 +132,25 @@ const Navbar = () => {
               aria-haspopup="true"
             >
               Spiritual Jewellery{" "}
-              {openDropdown === "jewellery" ? <FaChevronUp /> : <FaChevronDown />}
+              {openDropdown === "jewellery" ? (
+                <FaChevronUp />
+              ) : (
+                <FaChevronDown />
+              )}
             </button>
             <div className={styles.dropdown} role="menu" aria-label="Jewellery">
-              <Link href="#">Bracelets</Link>
-              <Link href="#">Necklaces</Link>
-              <Link href="#">Rings</Link>
+              <Link href="/product/spiritual-jewellery">
+                Spiritual Bracelets
+              </Link>
+              <Link href="/product/spiritual-necklaces">
+                Spiritual Necklaces
+              </Link>
             </div>
           </li>
 
           {/* Karungali (no submenu) */}
           <li>
-            <Link href="#">Karungali</Link>
+            <Link href="/product/karungali">Karungali</Link>
           </li>
 
           {/* Energy Stones */}
@@ -132,9 +168,15 @@ const Navbar = () => {
               {openDropdown === "stones" ? <FaChevronUp /> : <FaChevronDown />}
             </button>
             <div className={styles.dropdown} role="menu" aria-label="Stones">
-              <Link href="#">Amethyst</Link>
-              <Link href="#">Tiger Eye</Link>
-              <Link href="#">Clear Quartz</Link>
+              <Link href="/product/pyrite-wearables">Pyrite Wearables</Link>
+              <Link href="/product/rose-quartz-wearables">
+                Rose Quartz Wearables
+              </Link>
+              <Link href="/product/tiger-eye-wearables">
+                Tiger Eye Wearables
+              </Link>
+              <Link href="/product/amethyst-wearables">Amethyst Wearables</Link>
+              <Link href="/product/hematite-wearables">Hematite Wearables</Link>
             </div>
           </li>
 
@@ -153,15 +195,19 @@ const Navbar = () => {
               {openDropdown === "gifts" ? <FaChevronUp /> : <FaChevronDown />}
             </button>
             <div className={styles.dropdown} role="menu" aria-label="Gifts">
-              <Link href="#">Festive</Link>
-              <Link href="#">Corporate</Link>
+              <Link href="/product/diwali-celebration-hampers">
+                Diwali Celebration Hampers
+              </Link>
+              <Link href="/product/rakhi-celebration-hampers">
+                Rakhi Celebration Hampers
+              </Link>
             </div>
           </li>
 
           {/* Idols */}
-          <li>
+          {/* <li>
             <Link href="#">Idols</Link>
-          </li>
+          </li> */}
 
           {/* Support */}
           <li
@@ -178,8 +224,8 @@ const Navbar = () => {
               {openDropdown === "support" ? <FaChevronUp /> : <FaChevronDown />}
             </button>
             <div className={styles.dropdown} role="menu" aria-label="Support">
-              <Link href="#">FAQ</Link>
-              <Link href="#">Contact</Link>
+              <Link href="/trackorder">Track My Order</Link>
+              <Link href="/contactus">Contact Us</Link>
             </div>
           </li>
         </ul>
@@ -195,6 +241,19 @@ const Navbar = () => {
         <div className={styles.searchBoxMobile}>
           <input type="text" placeholder="Search products..." />
         </div>
+      )}
+      {showLogin && (
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          onOtpRequested={(email) => {
+            setOtpEmail(email);
+            setShowLogin(false);
+            setShowOtp(true);
+          }}
+        />
+      )}
+      {showOtp && (
+        <OtpModal email={otpEmail} onClose={() => setShowOtp(false)} />
       )}
     </div>
   );

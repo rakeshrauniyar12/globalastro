@@ -9,12 +9,12 @@ const page = () => {
           <img src="/image/ab1.webp" />
         </div>
         <div className={styles.sec1DivText}>
-          <h1>About Us</h1>
-          <h4>
+          <h1 className={styles.textColor121}>About Us</h1>
+          <h4 className={styles.textColor121}>
             The word Om Shri Divine is derived from Sanskrit. Jaap is the common
             vernacular used for the act of meditation.{" "}
           </h4>
-          <p>
+          <p className={styles.textColor121}>
             Om Shri Divine started in 2022 with a few select Rudraksha wearables like
             bracelets and malas.
           </p>
@@ -33,7 +33,7 @@ const page = () => {
 
         <div className={styles.divGrid}>
           <div className={styles.divGridCard}>
-            <img src="/image/ab2.webp" />
+            <img src="/image/ab2.png" />
             <div className={styles.divContent}>
               <p>Kya Ye Asli Hai?</p>
               <h3>
@@ -44,7 +44,7 @@ const page = () => {
           </div>
           <div className={styles.divGridCard2}>
             <div className={styles.divGridCard21}>
-              <img src="/image/ab3.webp" />
+              <img src="/image/ab3.avif" />
               <div className={styles.divContent}>
                 <p>Lab Testing</p>
                 <h3>
@@ -55,7 +55,7 @@ const page = () => {
               </div>
             </div>
             <div className={styles.divGridCard21}>
-              <img src="/image/ab4.webp" />
+              <img src="/image/ab4.png" />
               <div className={styles.divContent}>
                 <p>Authenticity Certified</p>
                 <h3>
@@ -77,8 +77,8 @@ const page = () => {
               <img src="/image/ab5.webp" />
             </div>
             <div className={styles.sec3DivCardText}>
-              <h2>Bringing Stories To Life</h2>
-              <p>
+              <h2 className={styles.textColor12}>Bringing Stories To Life</h2>
+              <p className={styles.textColor12}>
                 We work with artisans in India to bring stories of our beloved
                 Hindu Gods to life in their various forms
               </p>
@@ -89,8 +89,8 @@ const page = () => {
               <img src="/image/ab6.webp" />
             </div>
             <div className={styles.sec3DivCardText}>
-              <h2>Rudraksha Ki Rakhi</h2>
-              <p>
+              <h2 className={styles.textColor12}>Rudraksha Ki Rakhi</h2>
+              <p className={styles.textColor12} >
                 Our special Rakhi Box brought smiles to thousands of brothers
                 and sisters on Raksha Bandhan
               </p>
@@ -101,8 +101,8 @@ const page = () => {
               <img src="/image/ab8.webp" />
             </div>
             <div className={styles.sec3DivCardText}>
-              <h2>Siddhi Service</h2>
-              <p>
+              <h2 className={styles.textColor12}>Siddhi Service</h2>
+              <p className={styles.textColor12}>
                 We're the pioneers of introducing a Siddhi service for customers
                 to get Energized products delivered at home
               </p>
@@ -132,7 +132,7 @@ const page = () => {
           <div className={styles.sec5DivText}>
             <h1>Team Om Shri Divine</h1>
             <p>
-              Our headquarters are in Mohali, Punjab and we source our products
+              Our headquarters are in Bengalore and we source our products
               from all over India. Many of our products are made by local
               craftsmen and craftswomen in small villages.
             </p>

@@ -1,0 +1,541 @@
+.mainContainer {
+  width: 90%;
+  margin: auto;
+  margin-top: 50px;
+}
+
+.mainHeading {
+  text-align: center;
+  position: relative;
+}
+
+.productCount {
+  color: #666;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.filterAndSort {
+  border-top: 1px solid gray;
+  border-bottom: 1px solid gray;
+  margin-top: 50px;
+  padding: 20px 0px;
+  position: relative;
+}
+
+.filterSortText {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+}
+
+.borderBwt {
+  width: 2px;
+  height: 25px;
+  background-color: gray;
+}
+
+.sortText {
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+  position: relative;
+}
+
+/* Clickable filter trigger in sorting bar */
+.filterTrigger {
+  cursor: pointer;
+  user-select: none;
+}
+.filterTrigger:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+.filterTrigger:hover {
+  opacity: 0.9;
+}
+
+.activeFilterIndicator {
+  background: #007bff;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* Active Filters (desktop) */
+.activeFilters {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.activeFiltersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.activeFiltersHeader span {
+  font-weight: 600;
+  color: #333;
+}
+
+.clearAllBtn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s ease;
+}
+
+.clearAllBtn:hover {
+  background: #c82333;
+}
+
+.activeFilterTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activeFilterTag {
+  background: #007bff;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.removeFilterBtn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  margin-left: 4px;
+  transition: color 0.3s ease;
+}
+
+.removeFilterBtn:hover {
+  color: #ffd700;
+}
+
+.filterOptionAndProduct {
+  display: flex;
+  column-gap: 30px;
+  margin-top: 30px;
+  position: relative;
+}
+
+/* Hide panel and expand grid when toggled off (desktop) */
+.noFilterPanel .filterPanel {
+  display: none;
+}
+.noFilterPanel .productCard {
+  width: 100%;
+}
+
+/* Filter Panel (desktop) */
+.filterPanel {
+  width: 27%;
+  border-right: 1px solid gray;
+  padding: 0px 20px;
+  transition: all 0.3s ease;
+}
+
+.filterPanelDiv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.filterPanelDiv > svg {
+  font-size: 27px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.filterSecDiv {
+  border-bottom: 1px solid gray;
+  padding-bottom: 20px;
+}
+
+.filterPTag {
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterCount {
+  color: #666;
+  font-size: 12px;
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+/* Filter Options */
+.filterOptions {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.filterOption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.3s ease;
+}
+
+.filterOption:hover {
+  background: #f8f9fa;
+}
+
+.filterOption:last-child {
+  border-bottom: none;
+}
+
+.filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex: 1;
+  padding: 4px 0;
+}
+
+.filterText {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Checkbox */
+.checkboxType {
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border: 2px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.checkboxType:checked {
+  background: #007bff;
+  border-color: #007bff;
+}
+
+.checkboxType:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.chevron {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.rotateUp {
+  transform: rotate(180deg);
+}
+
+.dropdownContent {
+  margin-top: 25px;
+}
+
+.dropdownContentInput {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdownContentInput > input {
+  width: 42%;
+  padding: 12px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.priceRange {
+  width: 100%;
+  margin: 16px 0;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.priceRange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #007bff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Product Grid */
+.productCard {
+  width: 70%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 14px;
+  row-gap: 35px;
+}
+
+/* No Products State */
+.noProducts {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  grid-column: 1 / -1;
+}
+
+.clearFiltersBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.3s ease;
+}
+
+.clearFiltersBtn:hover {
+  background: #0056b3;
+}
+
+/* Scrollbar Styling */
+.filterOptions::-webkit-scrollbar {
+  width: 4px;
+}
+.filterOptions::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.filterOptions::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+.filterOptions::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Mobile Overlay (conditionally rendered; hidden when not mounted) */
+.filterOverlay {
+  display: none; /* overlay is only displayed when mounted */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.filterOverlay.active {
+  display: block;
+  opacity: 1;
+}
+
+.filterSidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 85%;
+  max-width: 400px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1001;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.filterSidebar.active {
+  left: 0;
+}
+
+.filterSidebarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.filterSidebarTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.closeFilterBtn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.closeFilterBtn:hover {
+  color: #333;
+}
+
+/* Selected chips area inside mobile overlay */
+.activeFiltersMobile {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+/* Apply Filters Button for Mobile */
+.applyFiltersBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 20px;
+  transition: background 0.3s ease;
+}
+
+.applyFiltersBtn:hover {
+  background: #0056b3;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1200px) {
+  .productCard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .productCard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filterPanel {
+    width: 30%;
+  }
+  .productCard {
+    width: 68%;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContainer {
+    width: 95%;
+  }
+
+  .filterOptionAndProduct {
+    flex-direction: column;
+  }
+
+  /* Hide desktop left filter panel on mobile; overlay is used */
+  .filterPanel {
+    display: none;
+  }
+
+  /* Hide desktop active filters bar on mobile */
+  .activeFilters {
+    display: none;
+  }
+
+  .productCard {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .filterSortText {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 576px) {
+  .productCard {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .filterSidebar {
+    width: 90%;
+  }
+
+  .mainHeading h1 {
+    font-size: 24px;
+  }
+
+  .filterAndSort {
+    margin-top: 30px;
+    padding: 15px 0;
+  }
+}
+
+/* Animation for filter options */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
+
+.filterOptions {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Loading state */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}

@@ -1,7 +1,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --primary: #ffff;
+  --primary: #ffffff;
   --secondary: #2e2a39;
   --tertiary: #c53f3d;
   --quart: #ebecee;
@@ -9,8 +9,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffff; /* ✅ dark background */
+    --foreground: #0000; /* ✅ light text */
+    --secondary: #403c4f;
+    --tertiary: #ff6b6b;
+    --quart: #2a2a2a;
   }
 }
 
@@ -38,9 +41,19 @@ a {
   color: inherit;
   text-decoration: none;
 }
-
+@media (prefers-color-scheme: light) {
+  html {
+    color-scheme: dark;
+  }
+  h1,p,h4,svg,button{
+    color: black;
+  }
+}
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
+  }
+  h1,p,h4,svg,button{
+    color: #000;
   }
 }

@@ -28,7 +28,7 @@ const Carousel = () => {
         throw new Error("Failed to fetch categories");
       }
       const data = await res.json();
-       console.log("Data line 31",data)
+      
       setSlides(data?.data);
     } catch (error) {
       console.log("Error", error);
@@ -45,7 +45,7 @@ const Carousel = () => {
   //     : [
          
   //       ];
-console.log("slides ",slides);
+
   const [current, setCurrent] = useState(0);
 
   // Auto-slide every 4s

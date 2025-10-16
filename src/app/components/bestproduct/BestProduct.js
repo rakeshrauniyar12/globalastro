@@ -23,7 +23,7 @@ export default function BestProduct({ product, latest, params }) {
     badgeText,
   } = product;
   const router = useRouter();
-  console.log("Product insi", product);
+
   // split decimals like 599.00 -> "599" and "00"
   const [intPart, decPart] = Number(price).toFixed(2).split(".");
   const [mInt, mDec] = Number(mrp).toFixed(2).split(".");

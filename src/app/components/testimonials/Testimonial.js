@@ -16,7 +16,7 @@ const testimonials = [
   {
     id: 2,
     name: "DRAGPAL SINGH",
-    image: "/madetoday/t22.avif",
+    image: "/madetoday/ch3.webp",
     title: "So beautiful",
     review: "Thank you Om Shri Divine for so beautiful bracelet 🙏",
     stars: 5,
@@ -25,7 +25,7 @@ const testimonials = [
   {
     id: 3,
     name: "G Pradeep Kumar",
-    image: "/madetoday/t12.avif",
+    image: "/madetoday/ch4.webp",
     title: "I am very Happy",
     review:
       "Thank you Om Shri Divine...Rudraksha is simply super and powerful... you people are doing good job... once again thank u.",

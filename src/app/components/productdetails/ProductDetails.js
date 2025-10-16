@@ -15,6 +15,8 @@ import {
 } from "react-icons/ai";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { API_Image, API_URL } from "@/app/congif";
+import { useRouter } from "next/navigation";
+import Cart from "../Cart/Cart";
 const data = [
   // {
   //   title: "Description",
@@ -162,16 +164,49 @@ const images = [
   "https://japam.in/cdn/shop/files/245_PRODUCT_PAGE_1.jpg?v=1747892390&width=675",
 ];
 
-const ProductDetails = ({ product }) => {
+const ProductDetails = ({ slug }) => {
+  console.log("SLu", slug);
+  const [product, setProduct] = useState(null);
+  const [error, setError] = useState(false);
   const [openDesc, setOpenDesc] = useState(false);
+  const [showCart, setShowCart] = useState(false);
+  const fetchProduct = async () => {
+    console.log("Function call");
+    try {
+      const res = await fetch(
+        `${API_URL}/product.php?path=get-product-by-slug&slug=${slug}`
+      );
+      const json = await res.json();
+
+      if (json.ok) {
+        setProduct(json.data);
+      } else {
+        setError(true);
+      }
+    } catch (err) {
+      console.error("Fetch error:", err);
+      setError(true);
+    }
+  };
+
+  useEffect(() => {
+    if (slug) {
+      console.log("Alug", slug);
+      fetchProduct();
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    if (product?.additionalImages) {
+      setImages(product.additionalImages);
+    }
+  }, [product]);
   const [images, setImages] = useState([
     "https://japam.in/cdn/shop/files/Website_Watermark_Images_9.jpg?v=1747892390&width=675",
   ]);
   const [imgIdx, setImgIdx] = useState(0);
+  console.log("Product", product);
 
-  useEffect(() => {
-    setImages(product?.additionalImages);
-  }, []);
   const handlePrev = () =>
     setImgIdx((idx) => (idx === 0 ? images.length - 1 : idx - 1));
   const handleNext = () =>
@@ -188,9 +223,51 @@ const ProductDetails = ({ product }) => {
   const toggleSection = (idx) => {
     setOpen((prev) => prev.map((item, i) => (i === idx ? !item : item)));
   };
+  const [cartItems, setCartItems] = useState([]);
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+      setCartItems(savedCart);
+    }
+  }, []);
+  const router = useRouter();
+  const handleCart = (product) => {
+    console.log("Product", product);
+
+    let obj = {
+      title: product?.title,
+      id: product.id,
+      cartQuantity: 1,
+      thumbnail: product?.thumbnail,
+      price: product?.price,
+      discount: product?.discount,
+      quantity: product?.quantity,
+    };
+
+    // Check if item already exists in cart
+    const existingItemIndex = cartItems.findIndex(
+      (item) => item.id === product.id
+    );
+
+    if (existingItemIndex !== -1) {
+      // Item exists, increase quantity
+      cartItems[existingItemIndex].cartQuantity += 1;
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      setShowCart(true);
+    } else {
+      // Item doesn't exist, add new item
+      cartItems.push(obj);
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      setShowCart(true);
+    }
+  };
+  if (!product) {
+    return "No Product found";
+  }
   return (
     <div className={styles.productDetailsContainer}>
+      {showCart && <Cart onClose={() => setShowCart(false)} />}
       <div className={styles.sliderSection}>
         <div className={styles.imageWrapper}>
           <button className={styles.sliderArrow} onClick={handlePrev}>
@@ -210,7 +287,7 @@ const ProductDetails = ({ product }) => {
       <div className={styles.detailsSection}>
         <div className={styles.offerTag}>
           <MdOutlineLocalOffer className={styles.offerIcon} />
-          <span>{`${product.discount} % offer`}</span>
+          <span>{`${product?.discount} % offer`}</span>
         </div>
         <h2 className={styles.productTitle}>{product.title}</h2>
         <div className={styles.reviewsRow}>
@@ -222,25 +299,27 @@ const ProductDetails = ({ product }) => {
         <div className={styles.priceSection}>
           <span className={styles.currentPrice}>
             <FaRupeeSign className={styles.rupee} />
-            {Math.ceil(product?.price - (product?.price * product?.discount) / 100)}
+            {Math.ceil(
+              product?.price - (product?.price * product?.discount) / 100
+            )}
           </span>
           <span className={styles.oldPrice}>
             <FaRupeeSign />
             {product?.price}
           </span>
         </div>
-        <span className={styles.gstNote}>
+        {/* <span className={styles.gstNote}>
           GST included. Free delivery over ₹299
-        </span>
+        </span> */}
 
-        <div className={styles.couponRow}>
+        {/* <div className={styles.couponRow}>
           <MdOutlineLocalOffer className={styles.couponIcon} />
           <span>
             Use code <b>NAMASTE</b> & get Free 5 Mukhi Rudraksha worth ₹399
           </span>
-        </div>
+        </div> */}
 
-        <div className={styles.pranRow}>
+        {/* <div className={styles.pranRow}>
           <div>
             <input type="checkbox" />
             <img
@@ -253,22 +332,22 @@ const ProductDetails = ({ product }) => {
           <div>
             <span className={styles.plus100}>+ ₹100</span>
           </div>
-        </div>
+        </div> */}
 
         <div className={styles.orderBtns}>
-          <button className={styles.codBtn}>
-            Order Now - Cash On Delivery
+          <button className={styles.codBtn} onClick={() => handleCart(product)}>
+            Order Now
           </button>
-          <button className={styles.payOnlineBtn}>
+          {/* <button className={styles.payOnlineBtn}>
             Pay Online & Get ₹20 Off
             <img
               src="https://cdn.gokwik.co/v4/images/upi-icons.svg"
               alt="paytm"
               className={styles.payIcon}
             />
-          </button>
+          </button> */}
         </div>
-
+        {/* 
         <div className={styles.deliverySection}>
           <IoLocationOutline className={styles.shippingIcon} />
           <span>
@@ -280,10 +359,10 @@ const ProductDetails = ({ product }) => {
             />
             <button className={styles.checkBtn}>Check</button>
           </span>
-        </div>
+        </div> */}
 
-        <div className={styles.exclusiveOffersTitle}>EXCLUSIVE OFFERS</div>
-        <div className={styles.offersRow}>
+        {/* <div className={styles.exclusiveOffersTitle}>EXCLUSIVE OFFERS</div> */}
+        {/* <div className={styles.offersRow}>
           <div className={styles.offerCard}>
             <span className={styles.cardTitle}>Free Rudraksha</span>
             <span className={styles.cardDesc}>
@@ -309,7 +388,7 @@ const ProductDetails = ({ product }) => {
               NAMASTE100 <button className={styles.copyBtn}>Copy</button>
             </div>
           </div>
-        </div>
+        </div> */}
         <div className={styles.helpContainer}>
           <div className={styles.heading}>NEED HELP?</div>
           <div className={styles.timing}>Mon to Sat 10 AM to 5 PM</div>

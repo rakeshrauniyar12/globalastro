@@ -84,9 +84,9 @@ export default function Footer() {
           <div className={styles.links}>
             <h4>Quick Links</h4>
             <Link href="/aboutus">About Us</Link>
-            <Link href="/trackorder">Track Order</Link>
+            {/* <Link href="/trackorder">Track Order</Link> */}
             <Link href="/bulkenquiry">Bulk/Wholesale</Link>
-            <Link href="/contactus">Returns/Exchange</Link>
+            {/* <Link href="/contactus">Returns/Exchange</Link> */}
             <Link href="/contactus">Contact Us</Link>
             {/* <Link href="#">Om Shri Divine on Amazon</Link> */}
           </div>
@@ -115,10 +115,10 @@ export default function Footer() {
                 160062, India
               </p>
             </div>
-            <form className={styles.subscribe}>
+            {/* <form className={styles.subscribe}>
               <input type="email" placeholder="Your email" />
               <button type="submit">→</button>
-            </form>
+            </form> */}
           </div>
         </div>
 
